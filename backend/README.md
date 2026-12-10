@@ -4,7 +4,7 @@ Secure Python FastAPI backend that powers the **Sufaira Akter (সুফাই�
 
 ## Features
 - **Primary AI:** OpenAI API (`gpt-4o-mini` by default)
-- **Automatic Fallback AI:** Google Gemini API (`gemini-2.5-flash` by default)
+- **Automatic Fallback AI:** Google Gemini API (`gemini-3.5-flash-lite` by default)
 - **Agent Planner:** Structured Bengali replies, multi-step tool breakdown, and mandatory confirmation flags for sensitive Android actions (`dial_number`, `prepare_sms`, `adjust_device_setting`)
 - **Security:** Bearer token authentication (`SUFAIRA_CLIENT_TOKENS`), sliding-window rate limiting, Pydantic input validation, strict URL validation, and zero secret exposure to the APK
 - **API Docs:** Interactive Swagger UI at `/docs` and ReDoc at `/redoc`

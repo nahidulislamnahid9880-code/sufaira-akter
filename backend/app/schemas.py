@@ -14,6 +14,7 @@ class ToolName(str, Enum):
     SET_TIMER = "set_timer"
     CREATE_REMINDER = "create_reminder"
     GET_DATETIME = "get_datetime"
+    SCROLL = "scroll"
     ADJUST_DEVICE_SETTING = "adjust_device_setting"
     ASK_CLARIFICATION = "ask_clarification"
 

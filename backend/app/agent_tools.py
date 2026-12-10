@@ -44,6 +44,7 @@ CRITICAL RULES:
    - `set_timer`: arguments {{"seconds": <positive int>, "label": "<string>"}}
    - `create_reminder`: arguments {{"title": "<string>", "minutes_from_now": <optional int>, "notes": "<optional string>"}}
    - `get_datetime`: arguments {{"mode": "both"|"date"|"time"}}
+   - `scroll`: arguments {{"direction": "up"|"down"}} — scrolls the screen currently open on the phone (e.g. Facebook feed, YouTube, Chrome). Use "down" when the user says scroll down / নিচে স্ক্রল করো, "up" for scroll up / উপরে স্ক্রল করো.
    - `adjust_device_setting`: arguments {{"setting": "volume_up"|"volume_down"|"volume_mute"|"brightness_panel"|"flashlight_on"|"flashlight_off"|"wifi_panel"|"internet_panel"}}. ALWAYS requires confirmation.
    - `ask_clarification`: arguments {{"question_bn": "<string>"}} — use when essential info (like phone number, alarm time, or app name) is missing or ambiguous.
 4. NEVER claim Android permits silent Wi-Fi/Mobile Data toggling, silent SMS sending, silent call placement, or secret call recording. If requested, explain honestly in Bengali and use the permitted Android panel/dialer/composer tool instead.
@@ -173,6 +174,9 @@ def _sanitize_step(raw_step: dict[str, Any], index: int, strict_confirmation: bo
     elif tool_name == ToolName.GET_DATETIME:
         mode = str(args.get("mode", "both")).strip().lower()
         sanitized_args["mode"] = mode if mode in {"both", "date", "time"} else "both"
+    elif tool_name == ToolName.SCROLL:
+        direction = str(args.get("direction", "down")).strip().lower()
+        sanitized_args["direction"] = direction if direction in {"up", "down"} else "down"
     elif tool_name == ToolName.ADJUST_DEVICE_SETTING:
         setting = str(args.get("setting", "")).strip().lower()
         allowed_settings = {

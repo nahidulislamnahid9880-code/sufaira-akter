@@ -20,7 +20,7 @@ class Settings(BaseSettings):
 
     # Fallback AI: Google Gemini
     gemini_api_key: str = Field(default="", alias="GEMINI_API_KEY")
-    gemini_model: str = Field(default="gemini-2.5-flash", alias="GEMINI_MODEL")
+    gemini_model: str = Field(default="gemini-3.5-flash-lite", alias="GEMINI_MODEL")
 
     # Client Bearer tokens (comma-separated)
     sufaira_client_tokens: str = Field(default="", alias="SUFAIRA_CLIENT_TOKENS")

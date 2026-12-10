@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: sufaira-akter-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SUFAIRA_CLIENT_TOKENS
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
